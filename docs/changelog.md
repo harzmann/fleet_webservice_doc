@@ -1,10 +1,15 @@
-﻿# Änderungsprotokoll
+# Änderungsprotokoll
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
 Das Format orientiert sich an Keep a Changelog. Die Versionierung folgt der vorhandenen Assembly-Version aus dem Visual-Studio-Projekt.
 
 ## [Unveröffentlicht]
+
+### Bereitstellung und Prüfung
+
+- Produktiven Stand `1.3.12.0` am 30.11.2026 auf dem IIS veröffentlicht und geprüft: 19 Termin-/AW-Regressionstests einschließlich echter SQL-Roundtrips sowie 18 Installations-/Deploymenttests erfolgreich; alle elf Dienste mit 103 Webmethoden erreichbar.
+- Kundenportal und Installationsdownload sind aktualisiert; die veröffentlichte SHA256-Prüfsumme entspricht dem produktiven Build. Die passende signierte Android-APK ist als FLEET MDE `1.9.5b5` verfügbar.
 
 ## [1.3.12.0] - 2026-11-30
 

@@ -1,4 +1,4 @@
-﻿# Downloads
+# Downloads
 
 ## Skripte für IIS
 
@@ -22,7 +22,7 @@ Get-FileHash .\FLEET-Webservice-IIS-Skripte.zip -Algorithm SHA256
 
 Siehe [Neuinstallation](installation.md) und [Update](update.md).
 
-Erwartete SHA256 des Skriptpakets: `d10f6814604a4ea5e39bf348eeb92087c5e112a45b22dc5edfec796164501372`.
+Erwartete SHA256 des Skriptpakets: `a127cb3a6c43ce8b558e4e37852d031193db6c79995194c51d06e0064076ce87`.
 
 Dokumentierter Assembly-Stand: **1.3.12.0**. Umfang: **103 Webmethoden**.
 
