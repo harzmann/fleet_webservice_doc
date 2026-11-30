@@ -1,5 +1,22 @@
 # Bestehende Installation aktualisieren
 
+## Werkstattaufträge ab Version 1.3.12.0
+
+Webservice und Klassenbibliothek gemeinsam aktualisieren. `Zeitvorgabe` ist jetzt
+ein `Double`; `TerminVon` und `TerminBis` sind nullable und werden bei leerem Wert
+als SQL-NULL beziehungsweise SOAP-nil behandelt. Generierte Schnittstellen-Proxys
+aus der neuen WSDL erneuern. In der Android-App bereits geöffnete Auftragslisten
+nach dem Update neu laden, damit vorhandene Termine und AW-Werte frisch gelesen werden.
+
+**FLEET MDE mindestens auf APK 1.9.5b5 aktualisieren.** Diese Version unterstützt
+die expliziten leeren SOAP-Terminwerte. Ältere APKs können beim Lesen solcher
+Werte abbrechen. Die aktuelle APK steht im
+[FLEET-MDE-Kundenportal](https://harzmann.github.io/fleet_mde_doc/) bereit.
+
+Die DB-Felder behalten ihr Schema. Bereits durch ältere Versionen verlorene
+Termine lassen sich nicht aus einem Null-/Ersatzdatum rekonstruieren; solche
+Aufträge bei Bedarf anhand einer Sicherung oder der ursprünglichen Planung korrigieren.
+
 Das Updateskript verwendet den in IIS hinterlegten Anwendungspfad und App-Pool.
 Es verändert weder Website-Bindungen noch Zugangsdaten. Alle Dateien namens
 `web.config` werden beim Deployment beibehalten; lokale Dateien werden nicht automatisch gelöscht.

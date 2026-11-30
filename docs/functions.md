@@ -1,4 +1,4 @@
-﻿# Webservice-Funktionen
+# Webservice-Funktionen
 
 Diese Referenz umfasst alle öffentlichen ASMX-Webmethoden des Webservices.
 Sie wird aus den Methodenverträgen erzeugt. Die Gruppierung folgt den elf Endpunkten.
@@ -34,6 +34,8 @@ weil dadurch Datensätze oder Buchungen mehrfach entstehen können.
 - `DeleteReceiptPosition` verwendet die ID der Lagerbewegung, nicht die Artikel-ID.
 - `PrintReceiptLabel` benötigt eine gültige Wareneingangsposition, einen zugeordneten Drucker und die Kopienanzahl. Drucker/Vorlagen müssen in FLEET eingerichtet sein.
 - Werkstattaufträge verwenden Fahrzeug- oder Kundenbezug; nicht verwendete Referenzen werden in der Fachlogik als Datenbank-NULL gespeichert.
+- Ab 1.3.12.0 sind `TerminVon` und `TerminBis` nullable: fehlende Termine werden als SQL-NULL gespeichert und als `xsi:nil="true"` zurückgegeben. Zum Leeren SOAP-nil senden; alte APK-Ersatzdaten `0001-01-01` und `1899-12-30` werden ebenfalls als leer behandelt. Ein leerer Termin aktiviert dadurch keine Termin-Checkbox in FLEET.
+- `Zeitvorgabe` bei Werkstattaufträgen ist ab 1.3.12.0 ein `Double`; Bruchteile wie `0.01` bleiben beim Lesen und Schreiben erhalten. SOAP-Zahlen mit Dezimalpunkt übertragen; generierte Client-Proxys aus der aktuellen WSDL erneuern.
 - CSV-Strukturen und Response-Feldschemas sind versionsabhängig. Für die Clientimplementierung WSDL und abgestimmte FLEET-Version verwenden.
 
 ## Abfahrtskontrollen
@@ -1301,12 +1303,12 @@ Auftrag erstellen.
 | `freieZulassung` | `String` |
 | `freieFahrgestellNr` | `String` |
 | `Datum` | `Date` |
-| `Zeitvorgabe` | `Integer` |
+| `Zeitvorgabe` | `Double` |
 | `Erledigt` | `Boolean` |
 | `Fremdauftrag` | `Boolean` |
 | `PersonalID` | `Integer` |
-| `TerminVon` | `Date` |
-| `TerminBis` | `Date` |
+| `TerminVon` | `Nullable(Of Date)` |
+| `TerminBis` | `Nullable(Of Date)` |
 | `Gebucht` | `Boolean` |
 | `Standort` | `String` |
 | `User` | `String` |
@@ -1332,12 +1334,12 @@ Auftrag ändern.
 | `freieZulassung` | `String` |
 | `freieFahrgestellNr` | `String` |
 | `Datum` | `Date` |
-| `Zeitvorgabe` | `Integer` |
+| `Zeitvorgabe` | `Double` |
 | `Erledigt` | `Boolean` |
 | `Fremdauftrag` | `Boolean` |
 | `PersonalID` | `Integer` |
-| `TerminVon` | `Date` |
-| `TerminBis` | `Date` |
+| `TerminVon` | `Nullable(Of Date)` |
+| `TerminBis` | `Nullable(Of Date)` |
 | `Gebucht` | `Boolean` |
 | `Standort` | `String` |
 | `User` | `String` |

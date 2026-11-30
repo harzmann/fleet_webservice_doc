@@ -71,6 +71,12 @@ Zertifikat, Firewall und Namensauflösung richtet der Administrator passend zur 
 
 ## Installation und Betrieb
 
+Seit Version **1.3.12.0** erhält das Bearbeiten von Werkstattauftragsbeschreibungen
+auch Terminzeiten und AW-Nachkommastellen. Leere Termine entsprechen Datenbank-NULL
+und bleiben in FLEET als abgewählte Termin-Checkboxen erkennbar.
+Für Android ist dazu FLEET MDE **1.9.5b5 oder neuer** erforderlich; siehe
+[Updatehinweise](update.md).
+
 - [Neuinstallation auf IIS](installation.md)
 - [Bestehende Installation aktualisieren](update.md)
 - [Installations- und Updateskripte herunterladen](download.md)

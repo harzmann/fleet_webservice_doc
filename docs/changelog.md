@@ -1,10 +1,21 @@
-﻿# Änderungsprotokoll
+# Änderungsprotokoll
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
 Das Format orientiert sich an Keep a Changelog. Die Versionierung folgt der vorhandenen Assembly-Version aus dem Visual-Studio-Projekt.
 
 ## [Unveröffentlicht]
+
+## [1.3.12.0] - 2026-11-30
+
+### Behoben
+
+- Termine von Werkstattaufträgen werden bei Anlage, Änderung und Abfrage als nullable Werte behandelt. Leere Termine sowie die Ersatzdaten älterer APKs (`0001-01-01` / `1899-12-30`) werden als SQL-NULL gespeichert und als explizites SOAP-nil zurückgegeben, entsprechend den abgewählten Termin-Checkboxen der VB6-Anwendung.
+- AW-Zeitvorgaben verwenden durchgehend `Double` statt `Integer`; Werte wie `0,01` bleiben bei Beschreibungsänderungen erhalten.
+- Webservice und Klassenbibliothek auf `1.3.12.0` angehoben. Der produktive Build prüft Termin-/AW-Verträge und Datenbankparameter vor dem Deployment.
+- Android-Kompatibilität: FLEET MDE ab `1.9.5b5` unterstützt die expliziten leeren Terminwerte; ältere APKs vor Verwendung dieser Schnittstelle aktualisieren.
+
+### Geändert
 
 - Farben, Roboto-Schriftarten und Seitenlayout des Kundenportals nach Fleet Mira vereinheitlicht; Schriftdateien werden lokal mitveröffentlicht.
 
